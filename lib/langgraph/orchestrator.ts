@@ -56,11 +56,14 @@ export async function orchestrateWithLangGraph(productId: string) {
     const graph = createContentGenerationGraph()
 
     console.log("[v0] LangGraph: Invoking graph with initial state")
-    const timeoutPromise = new Promise((_, reject) =>
-      setTimeout(() => reject(new Error("Graph execution timeout after 5 minutes")), 300000),
-    )
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const timeoutPromise = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error("Graph execution timeout after 5 minutes")), 300000)
+    })
 
-    const finalState = await Promise.race([graph.invoke(initialState), timeoutPromise])
+    const finalState = await Promise.race([graph.invoke(initialState), timeoutPromise]).finally(() => {
+      if (timer) clearTimeout(timer)
+    })
 
     const totalExecutionTime = Date.now() - startTime
 

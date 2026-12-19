@@ -79,7 +79,7 @@ Return JSON with this structure:
     const product = state.parsedProduct
     const fallbackProductPage: ProductPage = {
       title: product?.name || "Product",
-      tagline: `Premium ${product?.category || "skincare"} solution`,
+      tagline: "Premium skincare solution",
       description: `${product?.name} is a ${product?.concentration} formula designed for ${product?.skin_type?.join(", ")} skin types. ${product?.benefits?.[0] || "Experience the benefits of advanced skincare."}`,
       keyFeatures: (product?.benefits || []).slice(0, 4).map((benefit) => ({
         title: benefit.split(":")[0] || benefit,

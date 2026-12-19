@@ -1,4 +1,4 @@
-import type { Product } from "./types"
+import type { ComparisonPage, FAQPage, Product, ProductPage } from "./types"
 
 /**
  * Custom LangGraph-inspired State Management
@@ -21,9 +21,9 @@ export type AgentStateType = {
   answers: Array<{ question: string; answer: string; category: string }>
 
   // Template outputs
-  faqPage: Record<string, unknown> | null
-  productPage: Record<string, unknown> | null
-  comparisonPage: Record<string, unknown> | null
+  faqPage: FAQPage | null
+  productPage: ProductPage | null
+  comparisonPage: ComparisonPage | null
   competitorProduct: Product | null
 
   // Agent execution tracking
